@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yafi Abiyan Enov — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --card: #16161f;
+    --accent: #7c6af7;
+    --accent2: #c084fc;
+    --accent3: #38bdf8;
+    --text: #f0eeff;
+    --muted: #9890b8;
+    --border: rgba(124,106,247,0.18);
+    --glow: rgba(124,106,247,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── LOGIN PAGE ─── */
+  #loginPage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100;
+    background: var(--bg);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  #loginPage.hide {
+    opacity: 0; transform: scale(1.04) translateY(-20px);
+    pointer-events: none;
+  }
+
+  .login-bg {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.35;
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+
+  .orb1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -150px; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -100px; animation-delay: -3s; }
+  .orb3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -5s; }
+
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.08); }
+  }
+
+  .login-box {
+    position: relative; z-index: 2;
+    background: rgba(22,22,31,0.85);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 44px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+    animation: popIn 0.7s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .login-logo {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 22px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(124,106,247,0.4);
+  }
+
+  .login-box h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px; font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .login-box p {
+    color: var(--muted); font-size: 14px; margin-bottom: 36px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block; font-size: 12px;
+    font-weight: 500; letter-spacing: 0.08em;
+    color: var(--muted); margin-bottom: 8px; text-transform: uppercase;
+  }
+
+  .field input {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: var(--text); font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,106,247,0.2);
+  }
+
+  .login-btn {
+    width: 100%; margin-top: 10px;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 12px;
+    color: #fff; font-size: 15px; font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 8px 24px rgba(124,106,247,0.35);
+  }
+
+  .login-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(124,106,247,0.45); }
+  .login-btn:active { transform: translateY(0); }
+
+  .error-msg {
+    color: #f87171; font-size: 13px; margin-top: 12px;
+    text-align: center; min-height: 20px;
+    transition: opacity 0.3s;
+  }
+
+  /* ─── MAIN PORTFOLIO ─── */
+  #portfolio { display: none; }
+  #portfolio.show { display: block; animation: fadeIn 0.8s ease both; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-tag {
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--muted);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,106,247,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-60%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    background: rgba(124,106,247,0.12);
+    border: 1px solid rgba(124,106,247,0.3);
+    border-radius: 50px;
+    font-size: 13px; color: var(--accent2);
+    font-weight: 500; margin-bottom: 28px;
+    animation: badgePop 0.6s ease both 0.2s;
+  }
+
+  @keyframes badgePop {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: #4ade80; border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(74,222,128,0.25);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 3px rgba(74,222,128,0.25); }
+    50%      { box-shadow: 0 0 0 6px rgba(74,222,128,0.1); }
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 800; line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    animation: slideUp 0.7s ease both 0.3s;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero-name .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 18px; color: var(--muted); line-height: 1.7;
+    max-width: 480px; margin-bottom: 44px;
+    animation: slideUp 0.7s ease both 0.45s;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: slideUp 0.7s ease both 0.55s;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 12px;
+    color: #fff; font-size: 15px; font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(124,106,247,0.35);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(124,106,247,0.45); }
+
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text); font-size: 15px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); background: rgba(124,106,247,0.08); }
+
+  /* AVATAR FLOAT */
+  .hero-avatar {
+    position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
+    z-index: 2;
+    animation: floatIn 0.9s cubic-bezier(.16,1,.3,1) both 0.4s;
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(-40%) translateX(40px); }
+    to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+
+  .avatar-wrap {
+    position: relative; width: 280px; height: 280px;
+  }
+
+  .avatar-ring {
+    position: absolute; inset: -16px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+    animation: spin 8s linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-ring2 {
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .avatar-circle {
+    position: relative; z-index: 2;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--bg3), var(--bg2));
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Anonymous silhouette SVG-based avatar */
+  .avatar-svg {
+    width: 200px; height: 200px;
+  }
+
+  .avatar-float-badge {
+    position: absolute; bottom: -8px; right: -16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    z-index: 3;
+  }
+
+  .badge-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; }
+
+  /* SECTION COMMON */
+  section { padding: 100px 60px; position: relative; }
+
+  .section-label {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--muted); line-height: 1.7;
+    max-width: 520px; margin-bottom: 60px;
+  }
+
+  /* ABOUT / BIODATA */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 32px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+
+  .info-card::before {
+    content: ''; position: absolute;
+    inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(124,106,247,0.05), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .info-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.35); border-color: rgba(124,106,247,0.35); }
+  .info-card:hover::before { opacity: 1; }
+
+  .info-icon {
+    width: 44px; height: 44px;
+    background: rgba(124,106,247,0.12);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+
+  .info-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+
+  .info-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .info-card.wide { grid-column: span 2; }
+
+  /* HOBBIES */
+  .hobby-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+  .hobby-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: rgba(124,106,247,0.1);
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    color: var(--accent2);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hobby-chip:hover { background: rgba(124,106,247,0.2); transform: scale(1.03); }
+
+  /* STATS */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 60px;
+  }
+
+  .stat-card {
+    text-align: center; padding: 32px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 40px; }
+
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .tl-item { position: relative; margin-bottom: 40px; }
+
+  .tl-dot {
+    position: absolute; left: -46px; top: 6px;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(124,106,247,0.25);
+  }
+
+  .tl-year {
+    font-size: 12px; color: var(--accent); font-weight: 600;
+    letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .tl-sub { font-size: 14px; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 60px; border-top: 1px solid var(--border);
+    text-align: center; color: var(--muted); font-size: 14px;
+  }
+
+  footer span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 600;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links, .nav-tag { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-avatar { display: none; }
+    section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .info-card.wide { grid-column: span 1; }
+    .stats-row { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ LOGIN PAGE ═══════════════════════ -->
+<div id="loginPage">
+  <div class="login-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="login-box">
+    <div class="login-logo">Y</div>
+    <h1>Selamat Datang</h1>
+    <p>Masuk untuk melihat portfolio Yafi</p>
+
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Masukkan username" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Masuk →</button>
+    <div class="error-msg" id="errMsg"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PORTFOLIO ═══════════════════════ -->
+<div id="portfolio">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">YAE.</div>
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#pendidikan">Pendidikan</a></li>
+      <li><a href="#hobi">Hobi</a></li>
+    </ul>
+    <div class="nav-tag">Kelas 12 TJKT 2</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Siswa SMK Aktif</div>
+      <h1 class="hero-name">
+        Yafi Abiyan
+        <span class="line2">Enov.</span>
+      </h1>
+      <p class="hero-desc">Siswa berprestasi di bidang Teknik Jaringan dan Komputer, dengan passion di dunia digital dan teknologi.</p>
+      <div class="hero-btns">
+        <a href="#about" class="btn-primary">Lihat Biodata</a>
+        <a href="#hobi" class="btn-outline">Hobi &amp; Minat</a>
+      </div>
+    </div>
+
+    <!-- Anon Avatar -->
+    <div class="hero-avatar">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring2"></div>
+        <div class="avatar-circle">
+          <!-- SVG anonymous avatar (silhouette style like WhatsApp) -->
+          <svg class="avatar-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="80" r="40" fill="rgba(124,106,247,0.5)"/>
+            <ellipse cx="100" cy="170" rx="65" ry="50" fill="rgba(124,106,247,0.5)"/>
+            <circle cx="100" cy="78" r="38" fill="rgba(140,120,255,0.7)"/>
+            <ellipse cx="100" cy="168" rx="62" ry="48" fill="rgba(140,120,255,0.7)"/>
+          </svg>
+        </div>
+        <div class="avatar-float-badge">
+          <div class="badge-dot"></div>
+          Available for Learn
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / BIODATA -->
+  <section id="about">
+    <div class="section-label">Biodata</div>
+    <h2 class="section-title">Tentang Saya</h2>
+    <p class="section-sub">Informasi lengkap mengenai identitas dan latar belakang diri saya sebagai pelajar.</p>
+
+    <div class="about-grid">
+      <div class="info-card">
+        <div class="info-icon">👤</div>
+        <div class="info-label">Nama Lengkap</div>
+        <div class="info-value">Yafi Abiyan Enov</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🏫</div>
+        <div class="info-label">Sekolah</div>
+        <div class="info-value">Persada Husada Indonesia</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📚</div>
+        <div class="info-label">Kelas</div>
+        <div class="info-value">12 TJKT 2</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🖥️</div>
+        <div class="info-label">Jurusan</div>
+        <div class="info-value">Teknik Jaringan Komputer &amp; Telekomunikasi</div>
+      </div>
+      <div class="info-card wide">
+        <div class="info-icon">✨</div>
+        <div class="info-label">Status</div>
+        <div class="info-value" style="font-size:17px;font-weight:500;font-family:'DM Sans',sans-serif;color:var(--muted);line-height:1.7">
+          Saya adalah siswa kelas 12 jurusan TJKT di SMK Persada Husada Indonesia. Saya memiliki ketertarikan besar pada dunia teknologi, jaringan komputer, dan telekomunikasi. Di waktu luang, saya menikmati bermain game dan mendengarkan musik sebagai cara relaksasi.
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Kelas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">TJKT</div>
+        <div class="stat-label">Jurusan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Hobi Utama</div>
+      </div>
+    </div>
+  </section>
+
+
+
+</div>
+
+<script>
+  function doLogin() {
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    const err = document.getElementById('errMsg');
+
+    if (u === 'yafi' && p === '123') {
+      document.getElementById('loginPage').classList.add('hide');
+      setTimeout(() => {
+        document.getElementById('loginPage').style.display = 'none';
+        const port = document.getElementById('portfolio');
+        port.style.display = 'block';
+        setTimeout(() => port.classList.add('show'), 10);
+      }, 600);
+    } else {
+      err.textContent = '⚠ Username atau password salah. Coba lagi.';
+      document.getElementById('username').style.borderColor = '#f87171';
+      document.getElementById('password').style.borderColor = '#f87171';
+      setTimeout(() => {
+        err.textContent = '';
+        document.getElementById('username').style.borderColor = '';
+        document.getElementById('password').style.borderColor = '';
+      }, 2500);
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('loginPage').style.display !== 'none') {
+      doLogin();
+    }
+  });
+</script>
+</body>
+</html>
